@@ -1,5 +1,9 @@
 # Import relevant packages/modules
 from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
+from fastapi import Request
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from app.database import SessionLocal, create_tables
@@ -8,6 +12,25 @@ from app.schemas import VehicleCreate, VehicleUpdate, VehicleResponse
 
 # Create FastAPI app instance
 app = FastAPI()
+
+# Create custom exception handler for validation errors
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    errors = exc.errors() # Get the list of validation errors from the exception
+
+    # By default, FastAPI returns a 422 Unprocessable Entity status code for validation errors.
+    # However, if the error is due to invalid JSON in the request body, we want to return a 400 Bad Request status code instead.
+    if any(error['type'] == 'json_invalid' for error in errors): # Check if any of the errors are value errors
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"detail": jsonable_encoder(errors)})
+
+    # If the error is not due to being unable to parse the JSON body, raise a 422 error
+    return JSONResponse(
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        content={"detail": jsonable_encoder(errors)}
+    )
+
 
 # Create database session for an API request
 def get_db():
@@ -70,3 +93,4 @@ def delete_vehicle(vin: str, db: Session = Depends(get_db)):
     db.delete(vehicle) # Delete the vehicle from the database session
     db.commit() # Commit the transaction to save the changes to the database
     return None # Return a 204 No Content response to indicate successful deletion
+
