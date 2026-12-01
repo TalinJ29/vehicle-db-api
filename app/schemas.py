@@ -6,8 +6,7 @@ from pydantic import BaseModel, Field, field_validator, ConfigDict
 class VehicleCreate(BaseModel):
 
     # This configuration forbids extra fields in the request body and strips leading/trailing whitespace from string fields
-    model_config = ConfigDict(extra="forbid",
-                              str_strip_whitespace=True) 
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True) 
     
     # Define fields with validation rules for the vehicle creation model
     vin: str = Field(min_length=17, max_length=17)
@@ -31,6 +30,9 @@ class VehicleCreate(BaseModel):
 
 # Create a Pydantic model for vehicle update with validation rules
 class VehicleUpdate(BaseModel):
+
+    # This configuration forbids extra fields in the request body and strips leading/trailing whitespace from string fields
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True) 
 
     # Define fields with validation rules for the vehicle update model
     # Same fields as VehicleCreate, except for vin, which is not included since it is the primary key and should not be updated
