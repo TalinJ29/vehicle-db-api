@@ -14,7 +14,7 @@ class VehicleCreate(BaseModel):
     description: str = Field(min_length=1, max_length=500)
     horse_power: int = Field(strict=True, gt=0) # Strict means that Pydantic won't automatically convert non-integer fields into integers
     model_name: str = Field(min_length=1, max_length=100)
-    model_year: int = Field(strict=True, ge=1886, le=2027)
+    model_year: int = Field(strict=True, ge=1886)
     purchase_price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     fuel_type: str = Field(min_length=1, max_length=50)
 
@@ -40,7 +40,7 @@ class VehicleUpdate(BaseModel):
     description: str = Field(min_length=1, max_length=500)
     horse_power: int = Field(strict=True, gt=0)
     model_name: str = Field(min_length=1, max_length=100)
-    model_year: int = Field(strict=True, ge=1886, le=2027)
+    model_year: int = Field(strict=True, ge=1886)
     purchase_price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
     fuel_type: str = Field(min_length=1, max_length=50)
 
