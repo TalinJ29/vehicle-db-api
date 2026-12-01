@@ -1,5 +1,4 @@
 # Import necessary packages/modules
-from decimal import Decimal
 from sqlalchemy import Column, Integer, String, Numeric
 from sqlalchemy.orm import DeclarativeBase
 

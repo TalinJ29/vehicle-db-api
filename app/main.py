@@ -20,7 +20,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 
     # By default, FastAPI returns a 422 Unprocessable Entity status code for validation errors.
     # However, if the error is due to invalid JSON in the request body, we want to return a 400 Bad Request status code instead.
-    if any(error['type'] == 'json_invalid' for error in errors): # Check if any of the errors are value errors
+    if any(error['type'] == 'json_invalid' for error in errors): # Check if any of the errors are invalid JSON errors
         return JSONResponse(
             status_code=status.HTTP_400_BAD_REQUEST,
             content={"detail": jsonable_encoder(errors)})
@@ -28,8 +28,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     # If the error is not due to being unable to parse the JSON body, raise a 422 error
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={"detail": jsonable_encoder(errors)}
-    )
+        content={"detail": jsonable_encoder(errors)})
 
 
 # Create database session for an API request
@@ -51,6 +50,7 @@ def get_vehicles(db: Session = Depends(get_db)):
 # Create API endpoint for POST request to create a new vehicle
 @app.post("/vehicle", response_model=VehicleResponse, status_code=status.HTTP_201_CREATED)
 def create_vehicle(vehicle: VehicleCreate, db: Session = Depends(get_db)):
+    
     new_vehicle = Vehicle(**vehicle.model_dump()) # Unpack the vehicle data from the request body and create a new Vehicle instance
     db.add(new_vehicle) # Add the new vehicle to the database session
     try:
@@ -92,5 +92,4 @@ def delete_vehicle(vin: str, db: Session = Depends(get_db)):
     
     db.delete(vehicle) # Delete the vehicle from the database session
     db.commit() # Commit the transaction to save the changes to the database
-    return None # Return a 204 No Content response to indicate successful deletion
 

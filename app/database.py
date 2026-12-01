@@ -6,7 +6,7 @@ from app.models import Base
 # Create local file that stores SQLite database 
 DATABASE_URL = "sqlite:///./vehicles.db"
 
-# This creates an engine that allows communnication with the SQLite database through SQLAlchemy
+# This creates an engine that allows communication with the SQLite database through SQLAlchemy
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 
 # This creates new temporary sessions where we can interact with the database
