@@ -14,7 +14,7 @@ class Vehicle(Base):
     vin = Column(String(17, collation="NOCASE"), primary_key=True)
 
     manufacturer_name = Column(String(100), nullable=False)
-    description = Column(String(500), nullable=True)
+    description = Column(String(500), nullable=False)
     horse_power = Column(Integer, nullable=False)
     model_name = Column(String(100), nullable=False)
     model_year = Column(Integer, nullable=False)
