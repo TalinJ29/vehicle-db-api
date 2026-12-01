@@ -1,0 +1,138 @@
+VEHICLE DATABASE API - UNIX COMMAND LINE GUIDE
+
+This file documents how to install, run, and test the Vehicle Database API from a Unix command line (Linux/macOS).
+
+All commands should be executed from the project's root directory unless otherwise specified.
+
+--------------------------------------------------
+1. CLONE THE GITHUB REPOSITORY
+--------------------------------------------------
+
+git clone https://github.com/TalinJ29/vehicle-db-api.git
+
+cd vehicle-db-api
+
+--------------------------------------------------
+2. VERIFY PYTHON INSTALLATION
+--------------------------------------------------
+
+python3 --version
+
+python3 -m pip --version
+
+Python 3.13 is recommended.
+
+--------------------------------------------------
+3. CREATE AND ACTIVATE VIRTUAL ENVIRONMENT
+--------------------------------------------------
+
+python3 -m venv .venv
+
+source .venv/bin/activate
+
+Verify that the virtual environment is active:
+
+which python
+
+The output should point to the project's .venv/bin/python executable.
+
+--------------------------------------------------
+4. INSTALL PROJECT DEPENDENCIES
+--------------------------------------------------
+
+python -m pip install -r requirements.txt
+
+--------------------------------------------------
+5. RUN THE FASTAPI APPLICATION
+--------------------------------------------------
+
+python -m uvicorn app.main:app --reload
+
+Expected output includes:
+
+Uvicorn running on http://127.0.0.1:8000
+Application startup complete.
+
+The SQLite database is created automatically if it does not already exist.
+
+Leave the server running and open another terminal for the next commands.
+
+--------------------------------------------------
+6. TEST API ENDPOINTS USING CURL
+--------------------------------------------------
+
+Retrieve all vehicles:
+
+curl -i http://127.0.0.1:8000/vehicle
+
+Expected: HTTP 200 and a JSON array.
+
+Create a vehicle:
+
+curl -i -X POST http://127.0.0.1:8000/vehicle 
+  -H "Content-Type: application/json" 
+  -d '{"vin":"1HGCM82633A004352","manufacturer_name":"Honda","description":"Four-door sedan","horse_power":160,"model_name":"Accord","model_year":2003,"purchase_price":18500.50,"fuel_type":"Gasoline"}'
+
+Expected: HTTP 201 and the created vehicle.
+
+Retrieve the vehicle:
+
+curl -i http://127.0.0.1:8000/vehicle/1HGCM82633A004352
+
+Expected: HTTP 200 and the vehicle's JSON representation.
+
+Update the vehicle:
+
+curl -i -X PUT http://127.0.0.1:8000/vehicle/1HGCM82633A004352 
+  -H "Content-Type: application/json" 
+  -d '{"manufacturer_name":"Honda","description":"Updated sedan","horse_power":175,"model_name":"Accord","model_year":2003,"purchase_price":16500.00,"fuel_type":"Gasoline"}'
+
+Expected: HTTP 200 and the updated vehicle.
+
+Delete the vehicle:
+
+curl -i -X DELETE http://127.0.0.1:8000/vehicle/1HGCM82633A004352
+
+Expected: HTTP 204 with no response body.
+
+--------------------------------------------------
+7. RUN AUTOMATED TESTS
+--------------------------------------------------
+
+Open another terminal in the project directory.
+
+Activate the virtual environment if necessary:
+
+source .venv/bin/activate
+
+Run all tests:
+
+python -m pytest -v
+
+Expected: 18 tests pass.
+
+The tests use a separate in-memory SQLite database.
+
+--------------------------------------------------
+8. STOP THE SERVER
+--------------------------------------------------
+
+Return to the terminal running Uvicorn.
+
+Press Ctrl+C.
+
+Deactivate the virtual environment if desired:
+
+deactivate
+
+--------------------------------------------------
+9. COMMAND-LINE COMPATIBILITY
+--------------------------------------------------
+
+The application uses Python, FastAPI, SQLAlchemy, and SQLite.
+
+It does not require VS Code, Eclipse, or another IDE to run.
+
+The application can be started and tested using standard command-line tools.
+
+The commands above should be executed in a Unix-like environment to independently verify compatibility.

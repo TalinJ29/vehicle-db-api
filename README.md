@@ -38,36 +38,11 @@ vehicle-db-api/
 
 **Requirements:** Python 3.13 and pip.
 
-Clone the repository:
+### Unix Command-Line Instructions
 
-```bash
-git clone https://github.com/TalinJ29/vehicle-db-api.git
-cd vehicle-db-api
-```
+For detailed Unix/Linux command-line instructions, including environment setup, application execution, API testing with `curl`, and automated testing with Pytest, see [unix_commands.txt](unix_commands.txt).
 
-Create a virtual environment:
-
-```bash
-python3 -m venv .venv
-```
-
-Activate the environment on macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-On Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Install the required dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
+The application can be installed, run, and tested entirely from the command line without requiring an IDE.
 
 ## Running the Application
 
